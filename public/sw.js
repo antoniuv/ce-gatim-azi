@@ -16,5 +16,6 @@ self.addEventListener('fetch', e => {
     return r;
   };
   const kept = () => caches.match(e.request, { ignoreVary: true });
-  e.respondWith(own ? fresh().catch(async () => await kept() || Response.error()) : kept().then(r => r || fresh()));
+  // The update button asks with no-store: it must fail without signal, not pass old offers off as new.
+  e.respondWith(own ? fresh().catch(async () => e.request.cache !== 'no-store' && await kept() || Response.error()) : kept().then(r => r || fresh()));
 });

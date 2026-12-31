@@ -23,6 +23,7 @@ Prices marked ≈ are estimates, based on Auchan's regular price plus 10%. Shops
 
 ## Changing things
 - Recipes: `lib/recipes.mjs`, with the Romanian text in `lib/recipes.ro.mjs`
+- Nutritional values per ingredient: `lib/nutrition.mjs`; each dish is worked out from its amounts. `oil:300/80` in a recipe means 80 of the 300 is eaten
 - Interface texts, English and Romanian: `public/i18n.js`
 - Which products count as which ingredient: `lib/ingredients.mjs`
 - How shops are chosen: `public/engine.js`

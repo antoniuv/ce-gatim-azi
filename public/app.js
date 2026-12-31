@@ -91,7 +91,7 @@ function renderList() {
   const heads = T.heads;
   const pick = (p, title) => `<div class="sub"><h2>${title}</h2></div>
     <button class="pick" data-open="${p.recipe.id}"><span class="art">${art(p.recipe, p.recipe.steps.filter(s => s.use.length > 1 && s.scene !== 'serve').sort((a, b) => b.min - a.min)[0]?.scene)}</span>
-    <span class="txt"><h2>${esc(p.recipe.name)}</h2><span class="meta">${esc(rt(p.recipe).title)}. ${cuisineName(p.recipe.cuisine)}, ${mins(p.recipe.time)}</span><span>${esc(rt(p.recipe).blurb)}</span>${tag(p.perPerson, T.each)}<span class="why">${why(p)}</span>${shopDots(p)}</span></button>`;
+    <span class="txt"><h2>${esc(p.recipe.name)}</h2><span class="meta">${esc(rt(p.recipe).title)}. ${cuisineName(p.recipe.cuisine)}, ${mins(p.recipe.time)}${kcal(p.recipe)}</span><span>${esc(rt(p.recipe).blurb)}</span>${tag(p.perPerson, T.each)}<span class="why">${why(p)}</span>${shopDots(p)}</span></button>`;
   $('#list').innerHTML = `
     ${pick(first, heads[S.mood])}
     ${other ? pick(other, heads[second]) : ''}
@@ -100,8 +100,23 @@ function renderList() {
     <div class="sub"><h2>${T.more}</h2><span class="note">${T.count(plans.length)}</span></div>
     <div class="cards">${rest.filter(p => p.recipe.id !== other?.recipe.id).map(p => `
       <button class="card" data-open="${p.recipe.id}" data-hover="${p.recipe.id}"><span class="art">${art(p.recipe)}</span><span class="txt"><h3>${esc(p.recipe.name)}</h3>
-      <span class="meta">${esc(rt(p.recipe).title)}, ${mins(p.recipe.time)}</span><span class="why">${why(p)}</span><span class="foot">${tag(p.perPerson, T.each)}${shopDots(p)}</span></span></button>`).join('')}</div>`;
+      <span class="meta">${esc(rt(p.recipe).title)}, ${mins(p.recipe.time)}${kcal(p.recipe)}</span><span class="why">${why(p)}</span><span class="foot">${tag(p.perPerson, T.each)}${shopDots(p)}</span></span></button>`).join('')}</div>`;
   drawMap();
+}
+
+// ---------- nutritional values ----------
+const kcal = r => r.nutrition ? `, ${r.nutrition.total[0]} kcal` : ''; // an older copy of the data may not have them yet
+const DAY = [2000, 50, 260, 70, 25]; // EU reference intakes, and EFSA's 25 g of fibre
+function nutritionPanel(r) {
+  if (!r.nutrition) return '';
+  const N = T.nutrition, { total, parts } = r.nutrition, unit = i => i ? 'g' : 'kcal', whole = n => Math.round(n).toLocaleString(T.locale);
+  const cell = (n, i) => `<td>${n && n < .5 ? '&lt;1' : whole(n)}${i ? ' g' : ''}</td>`;
+  return `<section class="panel" id="nutrition"><h2>${N.title}, ${N.each}</h2>
+    <dl class="facts">${total.map((n, i) => { const share = Math.round(n / DAY[i] * 100); return `<div><dt>${N.names[i]}</dt><dd><b>${whole(n)}</b> ${unit(i)}<small>${share}% ${N.day}</small></dd><i style="--w:${Math.min(share, 100)}%"></i></div>`; }).join('')}</dl>
+    <details><summary>${N.by}</summary><table><thead><tr><th scope="col">${N.ingredient}</th>${N.short.slice(0, 4).map(n => `<th scope="col">${n}</th>`).join('')}</tr></thead>
+      <tbody>${[...parts].sort((a, b) => b[1][0] - a[1][0]).map(([id, v]) => `<tr><th scope="row">${esc(ingName(D.ingredients[id]))}</th>${v.slice(0, 4).map(cell).join('')}</tr>`).join('')}</tbody>
+      <tfoot><tr><th scope="row">${N.total}</th>${total.slice(0, 4).map(cell).join('')}</tr></tfoot></table></details>
+    <p class="note">${N.note}</p></section>`;
 }
 
 // ---------- one recipe ----------
@@ -124,7 +139,7 @@ function renderRecipe() {
   const anyCard = p.stops.some(s => s.items.some(i => i.product?.card)), hol = T.holidays[holidayKey(p.day)];
   $('#list').innerHTML = `<article class="recipe">
     <button class="back" data-back>${T.back}</button>
-    <header><div><h1>${esc(r.name)}</h1><p>${esc(rt(r).title)}. ${esc(rt(r).blurb)}</p><p class="meta">${cuisineName(r.cuisine)}, ${mins(r.time)}, ${T.level[r.level]}</p></div>${tag(p.perPerson, T.each, true)}</header>
+    <header><div><h1>${esc(r.name)}</h1><p>${esc(rt(r).title)}. ${esc(rt(r).blurb)}</p><p class="meta">${cuisineName(r.cuisine)}, ${mins(r.time)}, ${T.level[r.level]}${r.nutrition ? `, ${T.nutrition.kcal(r.nutrition.total[0])} ${T.nutrition.each}` : ''}</p></div>${tag(p.perPerson, T.each, true)}</header>
 
     <section class="panel"><h2>${T.shopping(dayName(p.day, true))}</h2>
       ${hol ? `<p class="warn">${T.holiday(dayName(p.day, true), hol)}</p>` : ''}
@@ -138,7 +153,8 @@ function renderRecipe() {
       <p class="note" style="margin-top:16px">${T.pay(lei(p.total), lei(p.used))}${p.saved ? T.save(lei(p.saved)) : ''}${p.estimated ? T.est(lei(p.estimated)) : ''}${anyCard ? T.cardNote : ''}</p>
     </section>
 
-    <section class="panel" id="cook"><h2>${T.cook}</h2><p class="tools"><b>${T.use}</b> ${rt(r).tools.map(esc).join(', ')}</p><div id="cooking"></div></section></article>`;
+    <section class="panel" id="cook"><h2>${T.cook}</h2><p class="tools"><b>${T.use}</b> ${rt(r).tools.map(esc).join(', ')}</p><div id="cooking"></div></section>
+    ${nutritionPanel(r)}</article>`;
   renderStep(r);
   drawMap();
 }
@@ -332,8 +348,11 @@ document.addEventListener('click', async e => {
   else if (b.id === 'prefsBtn') { const p = $('#prefs'); p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); }
   else if (b.id === 'road') road();
   else if (b.id === 'refresh') {
-    b.disabled = true; b.textContent = T.updating;
-    try { const r = await fetch('api/refresh', { method: 'POST' }); if (!r.ok) throw 0; D = await r.json(); renderChains(); renderFresh(); update(); }
+    b.disabled = true; b.textContent = D.static ? T.checking : T.updating;
+    try {
+      if (D.static) { if (!await newest()) { renderFresh(); $('#fresh').textContent += T.upToDate; } }
+      else { const r = await fetch('api/refresh', { method: 'POST' }); if (!r.ok) throw 0; D = await r.json(); renderChains(); renderFresh(); update(); }
+    }
     catch { $('#fresh').textContent = T.updateFail; }
     b.disabled = false; b.textContent = T.update;
   }
@@ -354,20 +373,19 @@ for (const [ev, on] of [['mouseover', 1], ['focusin', 1], ['mouseout', 0]]) $('#
 });
 addEventListener('hashchange', route);
 
-// ---------- the published copy: offers are read on the host twice a day, so there is nothing to press ----------
+// ---------- the published copy: the host reads the shops twice a day, the phone fetches the newest reading ----------
+let checked = Date.now();
+async function newest() {
+  const r = await fetch('api/data.json', { cache: 'no-store' }); if (!r.ok) throw new Error(r.status);
+  const d = await r.json(), newer = d.updated !== D.updated;
+  checked = Date.now();
+  if (newer) { D = d; renderChains(); renderFresh(); update(); }
+  return newer;
+}
 function online() {
-  $('#refresh').hidden = true;
   navigator.serviceWorker?.register('sw.js').catch(() => {}); // without it the app works, only not offline
-  let read = Date.now();
   // an installed app can stay open for days
-  document.addEventListener('visibilitychange', async () => {
-    if (document.hidden || Date.now() - read < 3 * 3600e3) return;
-    try {
-      const r = await fetch('api/data.json'); if (!r.ok) return;
-      const d = await r.json(); read = Date.now();
-      if (d.updated !== D.updated) { D = d; renderChains(); renderFresh(); update(); }
-    } catch { /* no signal, keep what we have */ }
-  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - checked > 3 * 3600e3) newest().catch(() => {}); });
 }
 
 // ---------- start ----------

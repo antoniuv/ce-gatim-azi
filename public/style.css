@@ -156,6 +156,17 @@ a { color: var(--blue); }
 .leaflet-container { font: 14px var(--body); }
 .leaflet-popup-content b { font: 700 16px var(--display); } .leaflet-popup-content ul { margin: 6px 0; padding-left: 18px; }
 
+/* nutritional values */
+.facts { margin: 0; display: grid; gap: 12px; }
+.facts div { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; align-items: baseline; }
+.facts dd { margin: 0; text-align: right; } .facts b { font-family: var(--display); font-size: 19px; } .facts small { display: inline-block; min-width: 104px; color: var(--soft); font-size: 13.5px; }
+.facts i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: linear-gradient(var(--blue), var(--blue)) 0 / var(--w) 100% no-repeat var(--paper); }
+#nutrition details { margin: 18px 0 12px; } #nutrition summary { cursor: pointer; font-weight: 600; color: var(--blue); padding: 8px 0; }
+#nutrition table { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+#nutrition th { text-align: left; font-weight: 500; } #nutrition td, #nutrition thead th:not(:first-child) { text-align: right; white-space: nowrap; }
+#nutrition thead th { color: var(--soft); font-size: 13px; } #nutrition th, #nutrition td { padding: 7px 0 7px 8px; border-bottom: 1px solid var(--paper); } #nutrition th:first-child { padding-left: 0; }
+#nutrition tfoot :is(th, td) { font-weight: 700; border-bottom: 0; }
+
 /* cooking animation */
 .scene { width: 100%; height: auto; display: block; overflow: visible; }
 .art { overflow: hidden; }
