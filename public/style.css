@@ -164,45 +164,52 @@ a { color: var(--blue); }
 .card:hover .scene *, .card:focus-visible .scene * { animation-play-state: running; }
 .card:not(:hover, :focus-visible) .scene .a-land { animation: none; }
 .card .scene .a-steam { display: none; } .card:hover .scene .a-steam { display: inline; }
-@keyframes knife { from { transform: translateY(-16px) rotate(-7deg); } to { transform: translateY(42px); } }
-@keyframes slide { 0%, 100% { transform: translateX(-56px); } 80% { transform: translateX(52px); } }
-@keyframes hop { 0%, 70%, 100% { transform: none; } 82% { transform: translateY(-9px) rotate(8deg); } }
-@keyframes pile { 0% { transform: translate(-60px, -30px) rotate(-90deg); opacity: 0; } 25%, 100% { transform: none; opacity: 1; } }
-@keyframes toss { 0%, 100% { transform: none; } 45% { transform: translateY(-74px) rotate(200deg); } 90% { transform: translateY(0) rotate(360deg); } }
-@keyframes jolt { 0%, 100% { transform: none; } 12% { transform: translate(7px, -6px) rotate(-2deg); } 30% { transform: translate(-3px, 2px); } }
-@keyframes spit { 0% { transform: none; opacity: 1; } 100% { transform: translate(var(--dx, 12px), -44px); opacity: 0; } }
-@keyframes flame { from { transform: scaleY(.75); } to { transform: scaleY(1.3) skewX(5deg); } }
-@keyframes steam { 0% { opacity: 0; transform: translateY(18px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px); } }
-@keyframes drop { 0% { transform: translateY(-90px) rotate(-60deg); opacity: 0; } 10% { opacity: 1; } 32% { transform: translateY(46px) rotate(20deg); opacity: 1; } 36%, 100% { transform: translateY(56px); opacity: 0; } }
-@keyframes bob { from { transform: translateY(5px) rotate(-10deg); } to { transform: translateY(-8px) rotate(12deg); } }
+@keyframes arrive { from { opacity: 0; transform: scale(.985); } }
+@keyframes knife { 0%, 100% { transform: translateY(-6px) rotate(-6deg); } 38%, 52% { transform: translateY(55px); } }
+@keyframes slide { from { transform: translateX(-68px); } to { transform: translateX(6px); } }
+@keyframes pile { 0%, 8% { transform: translate(-46px, -8px) rotate(-60deg); opacity: 0; } 14%, 94% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+@keyframes toss { 0%, 40%, 100% { transform: none; } 10%, 30% { transform: translateY(-2px) rotate(3deg); } 20% { transform: translateY(1px) rotate(-3deg); } 62% { transform: translateY(-56px) rotate(170deg); animation-timing-function: ease-in; } 82% { transform: translateY(3px) rotate(360deg); } 90%, 99.9% { transform: rotate(360deg); } }
+@keyframes jolt { 0%, 36%, 92%, 100% { transform: none; } 42% { transform: translate(6px, 3px) rotate(1deg); } 50% { transform: translate(-6px, -7px) rotate(-3deg); } 82% { transform: translateY(3px); } }
+@keyframes spit { 0% { transform: none; opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(8px, -30px); opacity: 0; } }
+@keyframes flame { from { transform: scaleY(.85); } to { transform: scaleY(1.18) skewX(3deg); } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(16px); } 40% { opacity: .85; } 100% { opacity: 0; transform: translateY(-26px); } }
+@keyframes drop { 0% { transform: translateY(-80px) rotate(-40deg); opacity: 0; } 25% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(54px); opacity: 0; } }
+@keyframes appear { from { opacity: 0; transform: translateY(10px); } }
+@keyframes bob { from { transform: translateY(4px) rotate(-6deg); } to { transform: translateY(-5px) rotate(7deg); } }
 @keyframes bubble { 0% { transform: scale(.2); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-13px) scale(1.2); opacity: 0; } }
-@keyframes stir { 0%, 100% { transform: translateX(-46px) rotate(-7deg); } 50% { transform: translateX(34px) rotate(9deg); } }
+@keyframes stir { from { transform: translateX(-44px) rotate(-7deg); } to { transform: translateX(32px) rotate(9deg); } }
 @keyframes glow { from { opacity: .35; } to { opacity: .72; } }
-@keyframes rise { 0%, 100% { transform: scaleY(.9); } 50% { transform: scaleY(1.13) translateY(-2px); } }
+@keyframes rise { from { transform: scaleY(.94); } to { transform: scaleY(1.08); } }
 @keyframes dial { to { transform: rotate(360deg); } }
-@keyframes whisk { 0% { transform: translate(-46px, 8px) rotate(-10deg); } 25% { transform: translate(0, 20px); } 50% { transform: translate(46px, 8px) rotate(10deg); } 75% { transform: translate(0, -2px); } 100% { transform: translate(-46px, 8px) rotate(-10deg); } }
-@keyframes pin { 0%, 100% { transform: translateX(-62px); } 50% { transform: translateX(62px); } }
-@keyframes dough { 0%, 100% { transform: scaleX(.9); } 50% { transform: scaleX(1.05) scaleY(.9); } }
-@keyframes grate { from { transform: translateY(-34px); } to { transform: translateY(48px); } }
-@keyframes shred { 0% { transform: translateY(-50px) rotate(-50deg); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(22px) rotate(60deg); opacity: 0; } }
-@keyframes shake { from { transform: translate(-7px, -4px) rotate(-7deg); } to { transform: translate(7px, 5px) rotate(6deg); } }
-@keyframes sprinkle { 0% { transform: none; opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(-14px, 66px); opacity: 0; } }
-@keyframes land { 0% { transform: translateY(-120px) rotate(-120deg); opacity: 0; } 55% { transform: translateY(5px); opacity: 1; } 75% { transform: translateY(-5px); } 100% { transform: none; opacity: 1; } }
-.a-knife { animation: knife .32s ease-in infinite alternate; transform-origin: 0 50%; } .a-slide { animation: slide 4.4s linear infinite; }
-.a-hop { animation: hop .64s calc(var(--i) * .1s) infinite; } .a-pile { animation: pile 3.2s calc(var(--i) * .35s) both infinite; }
-.a-toss { animation: toss 1.9s calc(var(--i) * .09s) cubic-bezier(.3, .1, .5, 1) infinite; transform-origin: center; } .a-jolt { animation: jolt 1.9s infinite; }
-.a-spit { animation: spit .8s calc(var(--i) * .17s) infinite; } .a-flame { animation: flame .26s calc(var(--i) * .07s) infinite alternate; transform-origin: 50% 100%; }
-.a-steam { animation: steam 2.8s calc(var(--i) * .7s) infinite; opacity: 0; } .a-drop { animation: drop 4.5s calc(var(--i) * .5s) both infinite; transform-origin: center; }
-.a-bob { animation: bob .8s calc(var(--i) * -.23s) ease-in-out infinite alternate; transform-origin: center; } .a-bubble { animation: bubble 1s calc(var(--i) * .16s) infinite; transform-origin: center; }
-.a-stir { animation: stir 3s ease-in-out infinite; transform-origin: 0 100%; } .a-glow { animation: glow 1.5s ease-in-out infinite alternate; }
-.a-rise { animation: rise 2.6s calc(var(--i) * .15s) ease-in-out infinite; transform-origin: 50% 100%; } .a-heat { animation: steam 2s calc(var(--i) * .5s) infinite; }
-.a-dial { animation: dial 6s linear infinite; transform-origin: center; } .a-whisk { animation: whisk .9s linear infinite; }
-.a-pin { animation: pin 2.4s ease-in-out infinite; } .a-dough { animation: dough 2.4s ease-in-out infinite; transform-origin: center; }
-.a-grate { animation: grate .5s ease-in-out infinite alternate; } .a-shred { animation: shred 1s calc(var(--i) * .11s) infinite; }
-.a-shake { animation: shake .14s linear infinite alternate; transform-origin: center; } .a-sprinkle { animation: sprinkle .8s calc(var(--i) * .09s) infinite; }
-.a-vortex { animation: dial .7s linear infinite; transform-origin: center; } .a-slosh { animation: jolt .4s infinite; }
-.a-land { animation: land .75s calc(var(--i) * .12s) cubic-bezier(.3, .8, .4, 1) both; transform-origin: center; }
-@media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } .a-steam, .a-drop, .a-bubble, .a-shred, .a-sprinkle, .a-spit { display: none; } }
+@keyframes across { from { transform: translateX(-42px); } to { transform: translateX(42px); } }
+@keyframes updown { from { transform: translateY(-9px); } to { transform: translateY(2px); } }
+@keyframes pin { 0%, 62%, 100% { transform: none; } 8%, 24%, 40% { transform: translateY(46px); } 16%, 32%, 48% { transform: translateY(24px); } }
+@keyframes dough { 0% { transform: scale(.7, .8); } 48%, 96% { transform: none; } 100% { transform: scale(.7, .8); } }
+@keyframes fill { 0%, 58% { transform: translateY(-50px); opacity: 0; } 66%, 95% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+@keyframes grate { from { transform: translateY(-30px); } to { transform: translateY(46px); } }
+@keyframes shred { 0% { transform: translateY(-46px) rotate(-40deg); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(20px) rotate(40deg); opacity: 0; } }
+@keyframes shake { 0%, 60%, 100% { transform: none; } 12%, 36% { transform: translate(-5px, 7px) rotate(-5deg); } 24%, 48% { transform: translate(3px, -3px) rotate(3deg); } }
+@keyframes sprinkle { 0% { transform: none; opacity: 0; } 12% { opacity: 1; } 55% { transform: translate(-14px, 62px); opacity: 1; } 62%, 100% { transform: translate(-14px, 62px); opacity: 0; } }
+@keyframes slosh { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+@keyframes land { 0% { transform: translateY(-70px) rotate(-30deg); opacity: 0; } 60% { transform: translateY(4px); opacity: 1; } 80% { transform: translateY(-3px); } 100% { transform: none; opacity: 1; } }
+.stage .scene { animation: arrive .35s ease-out; }
+.a-knife { animation: knife .62s ease-in-out infinite; transform-origin: 0 50%; } .a-slide { animation: slide 3.1s ease-in-out infinite alternate; }
+.a-pile { animation: pile 6.2s calc(var(--i) * .5s) ease-out both infinite; transform-origin: center; }
+.a-toss { animation: toss 3.2s calc(var(--i) * .05s) ease-out infinite; transform-origin: center; } .a-jolt { animation: jolt 3.2s ease-in-out infinite; transform-origin: 80% 50%; }
+.a-spit { animation: spit 1.3s calc(var(--i) * .31s) ease-out infinite; opacity: 0; } .a-flame { animation: flame .45s calc(var(--i) * -.13s) ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.a-steam { animation: steam 3.4s calc(var(--i) * .9s) ease-out infinite; opacity: 0; } .a-drop { animation: drop .75s calc(.2s + var(--i) * .35s) ease-in both; transform-origin: center; }
+.a-in { animation: appear .35s calc(.85s + var(--i) * .35s) ease-out both; } .a-bob { animation: bob 1.3s calc(var(--i) * -.37s) ease-in-out infinite alternate; transform-origin: center; }
+.a-bubble { animation: bubble 1.2s calc(var(--i) * .2s) ease-out infinite; transform-origin: center; opacity: 0; } .a-bubble.slow { animation-duration: 2.2s; }
+.a-stir { animation: stir 1.8s ease-in-out infinite alternate; transform-origin: 0 100%; } .a-glow { animation: glow 1.6s ease-in-out infinite alternate; }
+.a-rise { animation: rise 1.9s calc(var(--i) * -.3s) ease-in-out infinite alternate; transform-origin: 50% 100%; } .a-heat { animation: steam 2.8s calc(var(--i) * .7s) ease-out infinite; }
+.a-dial { animation: dial 12s linear infinite; transform-origin: center; }
+.a-wx { animation: across .6s cubic-bezier(.37, 0, .63, 1) infinite alternate; } .a-wy { animation: updown .6s -.3s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+.a-pin { animation: pin 6s ease-in-out infinite; } .a-dough { animation: dough 6s ease-in-out infinite; transform-origin: center; } .a-fill { animation: fill 6s calc(var(--i) * .1s) ease-out both infinite; }
+.a-grate { animation: grate .7s ease-in-out infinite alternate; } .a-shred { animation: shred 1.4s calc(var(--i) * .15s) ease-in infinite; opacity: 0; }
+.a-shake { animation: shake 1.5s ease-in-out infinite; transform-origin: center; } .a-sprinkle { animation: sprinkle 1.5s calc(var(--i) * .06s) ease-in infinite; opacity: 0; }
+.a-vortex { animation: dial 1.4s linear infinite; transform-origin: center; } .a-slosh { animation: slosh .3s ease-in-out infinite alternate; transform-origin: center; }
+.a-land { animation: land .6s calc(var(--i) * .11s) ease-out both; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } .a-drop, .a-bubble, .a-shred, .a-sprinkle, .a-spit { display: none; } }
 
 @media (max-width: 940px) {
   .work { grid-template-columns: minmax(0, 1fr); padding: 0 16px 40px; }
