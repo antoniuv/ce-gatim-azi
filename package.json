@@ -9,6 +9,6 @@
     "start": "node server.mjs",
     "refresh": "node lib/refresh.mjs",
     "build": "node lib/build.mjs",
-    "test": "node --test test/"
+    "test": "node --test"
   }
 }
