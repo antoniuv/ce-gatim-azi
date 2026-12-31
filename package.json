@@ -1,0 +1,14 @@
+{
+  "name": "ce-gatim-azi",
+  "version": "1.0.0",
+  "description": "Recipe ideas and shopping routes from this week's Romanian supermarket offers",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.mjs",
+    "refresh": "node lib/refresh.mjs",
+    "build": "node lib/build.mjs",
+    "test": "node --test test/"
+  }
+}
